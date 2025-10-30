@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uboho-sam Ataudo | Portfolio</title>
+  <style>
+    /* === Root Theme Variables === */
+    :root {
+      --accent: #1f6feb;
+      --muted: #777;
+      --card: #f8f9fb;
+      --bg: #ffffff;
+      --text: #111;
+    }
+
+    /* === Dark Mode Variables === */
+    .dark {
+      --bg: #0d1117;
+      --text: #e6edf3;
+      --card: #161b22;
+      --muted: #777;
+      --accent: #58a6ff;
+    }
+
+    /* === Base Reset === */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: var(--text);
+      background-color: var(--bg);
+      transition: background 0.4s, color 0.4s;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* === Layout === */
+    .app {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 100vh;
+      gap: 28px;
+      padding: 28px;
+      background-color:rgb(110, 0, 255) ;
+    }
+
+    /* === Sidebar === */
+    .sidebar {
+      border-right: 2px solid var(--accent);
+      padding-right: 20px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo .circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #4cc3ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+    }
+    .logo h1 { font-size: 14px; margin: 0; }
+    .sidebar .review-btn {
+      margin-top: 18px;
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid #ddd;
+      font-size: 13px;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .sidebar .review-btn:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* === Header === */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+    }
+    header nav {
+      display: flex;
+      gap: 18px;
+    }
+    header a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: 0.3s;
+    }
+    header a:hover {
+      color: var(--accent);
+    }
+
+    /* === Toggle Button === */
+    .toggle-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .toggle-btn:hover { background: #0054d1; }
+
+    /* === Hero Section === */
+    .hero {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding: 12px 0;
+    }
+    .hero .image {
+      width: 320px;
+      height: 200px;
+      border: 3px dashed #cfcfcf;
+      border-radius: 6px;
+      background: var(--card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .hero .image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .intro h2 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .intro p { color: var(--muted); }
+    .intro .cta {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .intro .cta:hover { background: #0054d1; }
+
+    /* === About === */
+    .about {
+      margin-top: 24px;
+    }
+    .about h3 {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .about p {
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* === Works === */
+    .works {
+      margin-top: 24px;
+    }
+    .works h3 { margin-bottom: 12px; }
+    .works-grid {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .work-card {
+      flex: 1;
+      min-width: 200px;
+      border: 1px solid #ddd;
+      padding: 12px;
+      border-radius: 8px;
+      background: linear-gradient(180deg, var(--card), var(--bg));
+      transition: transform 0.3s;
+    }
+    .work-card:hover { transform: translateY(-4px); }
+    .work-card .thumb {
+      height: 200px;
+      background: #eee;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .work-card img { width: 150%; height: 150%; object-fit: cover; }
+    .tags { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* === Reviews === */
+    .reviews-section {
+      margin-top: 28px;
+    }
+    .reviews-title {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .reviews {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .review-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 16px;
+      width: 280px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      text-align: center;
+      transition: 0.3s;
+    }
+    .review-card:hover { transform: translateY(-4px); }
+    .review-avatar img {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      margin-bottom: 10px;
+    }
+    .review-text h3 { color: var(--accent); font-size: 14px; margin-bottom: 6px; }
+    .review-text p { font-size: 13px; color: var(--muted); }
+
+    /* === Contact === */
+    .contact-area {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .contact-right {
+      border: 1px solid #eee;
+      padding: 16px;
+      border-radius: 8px;
+      background: var(--card);
+    }
+    .contact-right label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+    .contact-right input, .contact-right textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      font-size: 14px;
+      margin-bottom: 10px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .contact-right button {
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .contact-right button:hover { background: #0054d1; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* === Responsive === */
+    @media(max-width:900px) {
+      .app { grid-template-columns: 1fr; padding: 16px; }
+      .sidebar { border-right: 0; border-top: 1px solid var(--accent); padding-top: 18px; margin-top: 18px; }
+      header { flex-direction: column; gap: 12px; }
+      .hero { flex-direction: column; }
+      .hero .image { width: 100%; height: 220px; }
+      .works-grid { flex-direction: column; }
+      .reviews { flex-direction: column; align-items: center; }
+      .contact-area { grid-template-columns: 1fr; }
+    }
+    .nav li a {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      justify-content: center;
+    }
+    .nav a {
+      margin: 0 10px; text-decoration: none; color: #333; font-weight: bold;
+        transition: color 0.3s; justify-content: space-between; align-items: center; text-align: center;
+    }
+    .nav li{
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="circle">SW</div>
+        <div>
+          <h1>Uboho-sam Ataudo</h1>
+          <div style="font-size:12px;color:var(--muted)">Frontend Developer</div>
+        </div>
+      </div>
+
+      <button class="review-btn" id="reviewBtn">Reviews</button>
+      <div style="margin-top:24px;font-size:13px;color:var(--muted)">
+        Quick Links
+        <ul style="padding-left:18px;margin:8px 0 0;list-style:disc;">
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main>
+      <header>
+        <nav>
+          <a href="#about">About</a>
+          <a href="#works">Works</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="toggle-btn" id="toggleTheme">🌙 Dark Mode</button>
+      </header>
+
+      <!-- Hero -->
+      <section class="hero">
+        <div class="image"><img src="bad.jpg.jpg" alt="Profile Picture"></div>
+        <div class="intro">
+          <h2>I am Uboho-sam Ataudo</h2>
+          <p>a Frontend Developer proficient in HTML, CSS, and JavaScript.</p>
+          <button class="cta" id="worksBtn">See My Works</button>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="about">
+        <h3>About Me</h3>
+        <p>
+          I am a passionate frontend developer dedicated to creating beautiful, user-friendly interfaces.
+          I love turning ideas into reality using clean, efficient code.
+        </p>
+      </section>
+
+      <!-- Works -->
+      <section id="works" class="works">
+        <h3>Works</h3>
+        <div class="works-grid">
+          <article class="work-card">
+            <div class="thumb"><img src="https://external-preview.redd.it/how-to-make-a-calculator-using-html-css-javascript-v0-Z6PVCruQRMcdcakeUmsGGTpJxmoVYg1e_ZSnhSQ_YKk.jpg?auto=webp&s=0a9a73b94577babf50b3eb15ed058bb0bf59505d" alt=""></div>
+            <div class="title">Calculator</div>
+            <div class="tags">#HTML #CSS</div>
+          </article>
+          <article class="work-card">
+            <div class="thumb"><img src="https://colorlib.com/wp/wp-content/uploads/sites/2/busicol-free-template-353x278.jpg" alt=""></div>
+            <div class="title">Portfolio Website</div>
+            <div class="tags">#HTML #CSS #JS</div>
+          </article>
+          <article class="work-card">
+            <div class="thumb"><img src="https://img.freepik.com/free-vector/hand-drawn-travel-adventure-landing-page_23-2150076817.jpg" alt=""></div>
+            <div class="title">Landing Page</div>
+            <div class="tags">#HTML #Tailwind</div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="reviews" class="reviews-section">
+        <h2 class="reviews-title">What People Say</h2>
+        <div class="reviews">
+          <div class="review-card">
+            <div class="review-avatar"><img src="bad.jpg.jpg" alt="Mentor"></div>
+            <div class="review-text">
+              <h3>#Mentor</h3>
+              <p>"A hardworking and passionate professional with a bright future!"</p>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-avatar"><img src="happy.jpg.jpg" alt="Colleague"></div>
+            <div class="review-text">
+              <h3>#Colleague</h3>
+              <p>"Brings creativity and energy to every project."</p>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-avatar"><img src="https://avatars.githubusercontent.com/u/111912283?v=4" alt="Instructor"></div>
+            <div class="review-text">
+              <h3>#Instructor</h3>
+              <p>"Focused, disciplined, and always eager to learn."</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="contact-area">
+        <div>
+          <h4>Contact</h4>
+          <p style="color:var(--muted)">Get in touch — I'd love to hear from you!</p>
+        </div>
+        <aside class="contact-right">
+          <form id="contactForm">
+            <label for="name">Name</label>
+            <input id="name" name="name" placeholder="Your name" required>
+            <label for="email">Email</label>
+            <input id="email" name="email" placeholder="you@domain.com" required>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Say hi"></textarea>
+            <button type="submit">Send</button>
+          </form>
+        </aside>
+      </section>
+
+      <footer>
+        <small>© 2025 Uboho-sam Ataudo — Built with HTML, CSS & JavaScript</small>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Scroll to Works
+    document.getElementById("worksBtn").addEventListener("click", () => {
+      document.getElementById("works").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Contact form alert
+    document.getElementById("contactForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = e.target.name.value.trim();
+      alert("Thanks, " + (name || "friend") + "! Your message has been received (demo).");
+      e.target.reset();
+    });
+
+    // Toggle Dark/Light Mode
+    const toggleBtn = document.getElementById("toggleTheme");
+    toggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      toggleBtn.textContent = document.body.classList.contains("dark")
+        ? "☀️ Light Mode"
+        : "🌙 Dark Mode";
+    });
+  </script>
+</body>
+</html>
